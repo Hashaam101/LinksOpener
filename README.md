@@ -1,59 +1,85 @@
 # LinksOpener
 
-Small utility to open a list of links in your default web browser.
+A utility to open a list of links from a file in your default web browser, with both a graphical user interface (GUI) and a command-line interface (CLI).
 
-Behavior
-- Reads a plain text file containing one URL per line (default: `links.txt`).
-- The first URL is opened in a new browser window.
-- Remaining URLs are opened as new tabs in that same window (browser/tab behavior depends on the platform and browser).
-- If a line has no URL scheme (no `http://` or `https://`), the script will add `http://` automatically.
+## Features
 
-Files
-- `links_opener.py` — the script that reads the links file and opens each link.
-- `requirements.txt` — notes that this script uses only the Python standard library (no external packages required).
+- **Dual Mode**: Run with a simple GUI or entirely from the command line.
+- **Customizable**: Set the delay between opening links.
+- **Flexible**: Choose whether to open the first link in a new window or a new tab.
+- **Smart URL Handling**: Automatically adds `http://` to URLs without a scheme.
+- **Cross-Platform**: Built with Python's standard library to run on Windows, macOS, and Linux.
 
-Example `links.txt`
+## Quick Start
+
+### GUI Mode (Default)
+
+To run the application with the graphical interface, simply execute the script:
+
+```bash
+python links_opener.py
+```
+
+The GUI allows you to:
+- Browse for a links file.
+- Set the delay between opening links.
+- Toggle whether the first link opens in a new window.
+- Start and stop the process.
+
+### Command-Line (CLI) Mode
+
+To use the command-line interface, use the `--nogui` flag.
+
+```bash
+python links_opener.py --nogui [options] [file]
+```
+
+**Arguments:**
+
+- `file` (optional): Path to the text file with one URL per line. Defaults to `links.txt`.
+- `--nogui`: Run in command-line mode.
+- `-d, --delay`: Delay (in seconds) between opening links. Default is `0.4`.
+- `--no-window`: Open all links in new tabs, instead of the first in a new window.
+
+**CLI Examples:**
+
+- Open links from the default `links.txt`:
+  ```bash
+  python links_opener.py --nogui
+  ```
+
+- Open links from a custom file with a 1-second delay:
+  ```bash
+  python links_opener.py --nogui -d 1 my_links.txt
+  ```
+
+## Links File Format
+
+Create a text file (e.g., `links.txt`) and add one URL per line.
+
+**Example `links.txt`:**
 ```
 https://example.com
 github.com
 news.ycombinator.com
 ```
 
-Quick usage (cmd.exe)
+## Programmatic Usage
 
-Run with the default `links.txt` in the same folder:
-
-```cmd
-python links_opener.py
-```
-
-Run with a custom file path:
-
-```cmd
-python links_opener.py my_links.txt
-```
-
-Programmatic usage
-
-If you prefer to call the function from Python (for example to change the delay between opening tabs), you can do that too:
+You can import and use the core function in your own Python scripts:
 
 ```python
-from LinksOpener.links_opener import open_links
-open_links('my_links.txt', delay=0.5)
+from links_opener import open_links_in_browser
+
+# Example: Open links with a half-second delay
+open_links_in_browser('my_links.txt', delay=0.5, first_in_new_window=False)
 ```
 
-Notes and troubleshooting
-- Browser/tab behavior is determined by the OS and browser. Some browsers may open a new window for every URL depending on user settings or launched state.
-- The script includes a short `delay` between opening links to improve reliability. If your browser is slow to accept new tabs, increase the `delay` by calling `open_links()` with a larger value.
-- Empty lines and whitespace are ignored.
-- The script will raise a `FileNotFoundError` if the links file is not present, and `ValueError` if the file contains no valid links.
+## Requirements
 
-Python version
-- The script is written for Python 3.6+ (it uses only standard library features). If you want to enforce a minimum version, add it to `requirements.txt` or your project metadata.
+- Python 3.6+
+- No external packages are required.
 
-License / attribution
-- This small utility is provided as-is. Modify and reuse as you need.
+## License
 
-If you'd like I can:
-- Add an option parser (argparse) to control delay or open-in-new-window behavior from the command line.
-- Add a small test harness (pytest) to validate link normalization and file handling.
+This utility is provided as-is. You are free to modify and reuse it as needed.
